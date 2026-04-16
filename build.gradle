@@ -6,10 +6,12 @@ plugins {
 repositories { mavenCentral() }
 
 dependencies {
-  rewrite 'org.openrewrite.recipe:rewrite-static-analysis:latest.release'
-  rewrite 'org.openrewrite:rewrite-java:latest.release'
+  // Pin dependency versions to ensure reproducible builds and avoid pulling in
+  // compromised or buggy upstream releases automatically.
+  rewrite 'org.openrewrite.recipe:rewrite-static-analysis:2.31.0'
+  rewrite 'org.openrewrite:rewrite-java:8.79.4'
   // analysis tables (cyclomatic complexity)
-  rewrite 'org.openrewrite.recipe:rewrite-analysis:latest.release'
+  rewrite 'org.openrewrite.recipe:rewrite-analysis:2.31.7'
 }
 
 rewrite {
